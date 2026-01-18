@@ -1,0 +1,97 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Bouton centré */
+.button-container {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.birthday-btn {
+    padding: 20px 30px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    border: none;
+    color: #fff;
+    background: linear-gradient(45deg, #ff6b6b, #feca57);
+    font-weight: bold;
+    cursor: pointer;
+    animation: pulse-btn 2s ease-in-out infinite;
+    transition: transform 0.2s ease;
+}
+
+.birthday-btn:hover {
+    transform: scale(1.05);
+}
+
+@keyframes pulse-btn {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 0 20px 10px rgba(255, 255, 255, 0.2);
+        transform: scale(1.02);
+    }
+}
+
+/* Paroles */
+.lyrics-container {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+.lyrics-line {
+    color: white;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 6px 0;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: appear 0.5s forwards;
+}
+
+@keyframes appear {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Gâteau d'anniversaire */
+.cake-emoji {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 200px;
+    animation: bounce 1s ease-in-out infinite alternate;
+}
+
+@keyframes bounce {
+    from {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    to {
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+}
